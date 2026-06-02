@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Images</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:30px;
+        }
+
+        h1{
+            margin-bottom:40px;
+            color:#38bdf8;
+            font-size:40px;
+        }
+
+        .container{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:20px;
+            border-radius:20px;
+            width:300px;
+            box-shadow:0 0 20px rgba(56,189,248,0.5);
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 0 30px #38bdf8;
+        }
+
+        img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:15px;
+            transition:0.4s;
+        }
+
+        img:hover{
+            transform:scale(1.05);
+        }
+
+        h3{
+            margin:15px 0;
+            color:#e2e8f0;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:10px;
+            background:#38bdf8;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#0ea5e9;
+            box-shadow:0 0 20px #38bdf8;
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Image Prediction Gallery</h1>
+
+<div class="container">
+
+{% for file in files %}
+
+<div class="card">
+
+    <img src="{{ url_for('static', filename='Dataset/' + file) }}">
+
+    <h3>{{ file }}</h3>
+
+    <form action="/predict" method="post">
+
+        <input type="hidden" name="filename" value="{{ file }}">
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
